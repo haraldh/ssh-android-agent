@@ -155,8 +155,11 @@ pub fn fingerprint_gate() -> Result<(), String> {
         &["-t", "ssh-android-agent", "-d", "Allow SSH signature?"],
         None,
         FINGERPRINT_TIMEOUT,
-    )?;
-    let v: serde_json::Value = serde_json::from_slice(&out.stdout)
+    );
+    // The dialog runs in a Termux:API activity that stays in the foreground
+    // after it closes; hand focus back to Termux either way.
+    refocus_termux();
+    let v: serde_json::Value = serde_json::from_slice(&out?.stdout)
         .map_err(|e| format!("could not parse termux-fingerprint output: {e}"))?;
     match v.get("auth_result").and_then(|r| r.as_str()) {
         Some("AUTH_RESULT_SUCCESS") => Ok(()),
@@ -165,4 +168,15 @@ pub fn fingerprint_gate() -> Result<(), String> {
             other.unwrap_or("no result")
         )),
     }
+}
+
+/// Best effort; `am` is Termux's activity-manager wrapper and TermuxActivity
+/// is singleTask, so this just brings the existing session to the front.
+fn refocus_termux() {
+    let _ = run(
+        "am",
+        &["start", "-n", "com.termux/com.termux.app.TermuxActivity"],
+        None,
+        Duration::from_secs(10),
+    );
 }
