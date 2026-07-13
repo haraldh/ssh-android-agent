@@ -1,13 +1,12 @@
 # Recipe for termux-packages (or TUR). Copy to
-# <termux-packages>/packages/ssh-android-agent/build.sh, then fill in
-# TERMUX_PKG_SRCURL's real repo URL and the tarball's SHA256.
+# <termux-packages>/packages/ssh-android-agent/build.sh.
 TERMUX_PKG_HOMEPAGE=https://github.com/haraldh/ssh-android-agent
 TERMUX_PKG_DESCRIPTION="ssh-agent whose key lives in the Android hardware Keystore (via Termux:API)"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="@haraldh"
 TERMUX_PKG_VERSION=0.1.0
 TERMUX_PKG_SRCURL=https://github.com/haraldh/ssh-android-agent/archive/v${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=FILL_ME_IN
+TERMUX_PKG_SHA256=26efe7053c95d9f6785a834d24da920f99ba062d5be97ae1b9b8be910718691b
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="termux-api"
 TERMUX_PKG_BUILD_IN_SRC=true
