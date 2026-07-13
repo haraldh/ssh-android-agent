@@ -41,8 +41,36 @@
         androidComposition = pkgs.androidenv.composeAndroidPackages {
           includeNDK = true;
         };
+
+        ndkHostTag = if pkgs.stdenv.isDarwin then "darwin-x86_64" else "linux-x86_64";
+        # API 21 matches cargo-ndk's default and Termux's minimum.
+        ndkClang = "${androidComposition.androidsdk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${ndkHostTag}/bin/aarch64-linux-android21-clang";
       in
       {
+        # nix build → ./result/bin/ssh-android-agent (aarch64-linux-android)
+        packages.default = pkgs.stdenv.mkDerivation {
+          pname = "ssh-android-agent";
+          version = "0.1.0";
+          src = self;
+
+          nativeBuildInputs = [
+            rustToolchain
+            pkgs.rustPlatform.cargoSetupHook
+          ];
+          cargoDeps = pkgs.rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+
+          buildPhase = ''
+            export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=${ndkClang}
+            cargo build --release --frozen --target aarch64-linux-android
+          '';
+
+          installPhase = ''
+            install -Dm755 target/aarch64-linux-android/release/ssh-android-agent \
+              $out/bin/ssh-android-agent
+          '';
+
+          meta.description = "ssh-agent backed by the Android hardware Keystore (aarch64-linux-android binary)";
+        };
         # Host development: protocol logic, unit tests, clippy.
         devShells.default = pkgs.mkShell {
           packages = [
