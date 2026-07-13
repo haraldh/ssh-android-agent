@@ -8,6 +8,7 @@ pub const SSH_AGENTC_REQUEST_IDENTITIES: u8 = 11;
 pub const SSH_AGENT_IDENTITIES_ANSWER: u8 = 12;
 pub const SSH_AGENTC_SIGN_REQUEST: u8 = 13;
 pub const SSH_AGENT_SIGN_RESPONSE: u8 = 14;
+pub const SSH_AGENTC_EXTENSION: u8 = 27;
 
 pub const KEY_TYPE: &str = "ecdsa-sha2-nistp256";
 pub const CURVE_NAME: &str = "nistp256";

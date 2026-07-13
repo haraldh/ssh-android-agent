@@ -181,6 +181,11 @@ fn agent_end_to_end() {
 
     // unsupported message (ADD_IDENTITY = 17) -> FAILURE, connection stays up
     assert_eq!(roundtrip(&mut stream, &[17]), vec![wire::SSH_AGENT_FAILURE]);
+
+    // extension probe (OpenSSH session-bind@openssh.com) -> FAILURE = "not supported"
+    let mut msg = vec![wire::SSH_AGENTC_EXTENSION];
+    wire::put_string(&mut msg, b"session-bind@openssh.com");
+    assert_eq!(roundtrip(&mut stream, &msg), vec![wire::SSH_AGENT_FAILURE]);
     let reply = roundtrip(&mut stream, &[wire::SSH_AGENTC_REQUEST_IDENTITIES]);
     assert_eq!(reply[0], wire::SSH_AGENT_IDENTITIES_ANSWER);
 }

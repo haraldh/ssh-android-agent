@@ -72,8 +72,12 @@ fn handle_connection(mut stream: UnixStream, config: &Config) -> std::io::Result
                     vec![wire::SSH_AGENT_FAILURE]
                 }
             },
+            // OpenSSH probes every agent with a session-bind@openssh.com
+            // extension; FAILURE is the specified "not supported" answer and
+            // the client proceeds without it.
+            wire::SSH_AGENTC_EXTENSION => vec![wire::SSH_AGENT_FAILURE],
             other => {
-                // Minimal agent: everything else (add/remove/lock/extensions)
+                // Minimal agent: everything else (add/remove/lock)
                 // fails gracefully per draft-miller-ssh-agent.
                 eprintln!("ssh-android-agent: refusing unsupported message type {other}");
                 vec![wire::SSH_AGENT_FAILURE]
@@ -102,6 +106,11 @@ fn handle_sign(payload: &[u8], config: &Config) -> Result<Vec<u8>, String> {
     }
     let der = keystore::sign(&config.identity.alias, req.data)?;
     let sig = wire::signature_blob(&der)?;
+    eprintln!(
+        "ssh-android-agent: signed a {}-byte challenge with key '{}'",
+        req.data.len(),
+        config.identity.alias
+    );
 
     let mut reply = vec![wire::SSH_AGENT_SIGN_RESPONSE];
     wire::put_string(&mut reply, &sig);
