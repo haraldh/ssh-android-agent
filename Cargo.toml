@@ -1,0 +1,16 @@
+[package]
+name = "ssh-android-agent"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal ssh-agent whose private key lives in the Android hardware Keystore (via Termux:API)"
+license = "MIT"
+
+[dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+p256 = { version = "0.13", features = ["ecdsa"] }
+
+[profile.release]
+strip = true
+lto = true
