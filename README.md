@@ -70,7 +70,7 @@ refused.
 |---|---|
 | `agent refused operation`, log says `UserNotAuthenticatedException` | Unlock window expired — lock and unlock the phone, retry. |
 | Log says `KeyPermanentlyInvalidatedException` | Lock screen / biometrics changed invalidated the key. `termux-keystore delete ssh`, re-run `setup`, update authorized_keys. |
-| `fingerprint auth not granted` | Dialog cancelled or wrong finger. |
+| `fingerprint auth not granted` | Dialog cancelled or wrong finger. On devices without a fingerprint sensor `termux-fingerprint` reports `ERROR_NO_HARDWARE` — run `serve --no-fingerprint` there and rely on the unlock window. |
 | `termux-keystore ... timed out` | Termux:API app missing, or its permission revoked. |
 | `path must be shorter than SUN_LEN` | Socket path over ~104 bytes — pass a shorter `--socket`. |
 
