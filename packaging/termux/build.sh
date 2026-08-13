@@ -7,8 +7,8 @@ TERMUX_PKG_MAINTAINER="Harald Hoyer <harald@hoyer.xyz>"
 TERMUX_PKG_VERSION=0.1.0
 TERMUX_PKG_SRCURL="https://github.com/haraldh/ssh-android-agent/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz"
 TERMUX_PKG_SHA256=26efe7053c95d9f6785a834d24da920f99ba062d5be97ae1b9b8be910718691b
-TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="termux-api"
+TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
 
 termux_step_pre_configure() {
