@@ -359,7 +359,7 @@ dependencies = [
 
 [[package]]
 name = "ssh-android-agent"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "p256",
  "serde_json",
