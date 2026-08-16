@@ -170,15 +170,24 @@ pub fn fingerprint_gate() -> Result<(), String> {
     }
 }
 
+/// The package name is supplied by the packaging environment at build time.
+/// This also works with Termux App 0.118.0, which does not export
+/// `TERMUX_APP__PACKAGE_NAME` at runtime.
+const TERMUX_APP_PACKAGE_NAME: &str = match option_env!("TERMUX_APP__PACKAGE_NAME") {
+    Some(package_name) => package_name,
+    None => "com.termux",
+};
+
 /// Best effort; `am` is Termux's activity-manager wrapper and TermuxActivity
 /// is singleTask, so this just brings the existing session to the front.
-/// The app package name comes from Termux's runtime environment, so builds
-/// with a custom package name (e.g. F-Droid variants) keep working.
 fn refocus_termux() {
-    let package = std::env::var("TERMUX_APP__PACKAGE_NAME").unwrap_or_else(|_| "com.termux".into());
     let _ = run(
         "am",
-        &["start", "-n", &format!("{package}/{package}.app.TermuxActivity")],
+        &[
+            "start",
+            "-n",
+            &format!("{TERMUX_APP_PACKAGE_NAME}/{TERMUX_APP_PACKAGE_NAME}.app.TermuxActivity"),
+        ],
         None,
         Duration::from_secs(10),
     );

@@ -13,6 +13,16 @@ TERMUX_PKG_BUILD_IN_SRC=true
 
 termux_step_pre_configure() {
 	termux_setup_rust
+
+	# Termux App 0.118.0 does not export TERMUX_APP__PACKAGE_NAME at
+	# runtime, so compile the package name selected by this build into the
+	# v0.1.1 fallback.
+	local default_package_name_component_one="com."
+	local default_package_name_component_two="termux"
+	local default_package_name="${default_package_name_component_one}${default_package_name_component_two}"
+	sed -i \
+		"s%${default_package_name}%${TERMUX_APP__PACKAGE_NAME}%g" \
+		"$TERMUX_PKG_SRCDIR/src/keystore.rs"
 }
 
 termux_step_make() {
@@ -21,7 +31,8 @@ termux_step_make() {
 		BUILD_ARGS=()
 	fi
 
-	cargo build --jobs "$TERMUX_PKG_MAKE_PROCESSES" \
+	TERMUX_APP__PACKAGE_NAME="$TERMUX_APP__PACKAGE_NAME" \
+		cargo build --jobs "$TERMUX_PKG_MAKE_PROCESSES" \
 		--target "$CARGO_TARGET_NAME" "${BUILD_ARGS[@]}"
 }
 
