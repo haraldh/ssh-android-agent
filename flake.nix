@@ -50,7 +50,7 @@
         # nix build → ./result/bin/ssh-android-agent (aarch64-linux-android)
         packages.default = pkgs.stdenv.mkDerivation {
           pname = "ssh-android-agent";
-          version = "0.1.0";
+          version = "0.1.2";
           src = self;
 
           nativeBuildInputs = [

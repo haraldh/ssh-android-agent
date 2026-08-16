@@ -1,6 +1,6 @@
 [package]
 name = "ssh-android-agent"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Minimal ssh-agent whose private key lives in the Android hardware Keystore (via Termux:API)"
 license = "MIT"
