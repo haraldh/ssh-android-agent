@@ -4,25 +4,15 @@ TERMUX_PKG_HOMEPAGE=https://github.com/haraldh/ssh-android-agent
 TERMUX_PKG_DESCRIPTION="ssh-agent whose key lives in the Android hardware Keystore (via Termux:API)"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="Harald Hoyer <harald@hoyer.xyz>"
-TERMUX_PKG_VERSION=0.1.1
+TERMUX_PKG_VERSION=0.1.2
 TERMUX_PKG_SRCURL="https://github.com/haraldh/ssh-android-agent/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz"
-TERMUX_PKG_SHA256=d4c474930facc64f269580e24d029308858a4180ab0433c750dba24c1374d230
+TERMUX_PKG_SHA256=e0df13346210c95a91534948fe2f1a0c6efe26b38a40ba413a2ed6ca6f5a4f0d
 TERMUX_PKG_DEPENDS="termux-api"
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
 
 termux_step_pre_configure() {
 	termux_setup_rust
-
-	# Termux App 0.118.0 does not export TERMUX_APP__PACKAGE_NAME at
-	# runtime, so compile the package name selected by this build into the
-	# v0.1.1 fallback.
-	local default_package_name_component_one="com."
-	local default_package_name_component_two="termux"
-	local default_package_name="${default_package_name_component_one}${default_package_name_component_two}"
-	sed -i \
-		"s%${default_package_name}%${TERMUX_APP__PACKAGE_NAME}%g" \
-		"$TERMUX_PKG_SRCDIR/src/keystore.rs"
 }
 
 termux_step_make() {
